@@ -1,0 +1,38 @@
+{
+  "info": {
+    "name": "Dynamics F&O Rentabilidad Mock API",
+    "description": "Consultas de ejemplo para la API mock de rentabilidad.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Service document",
+      "request": { "method": "GET", "url": "{{baseUrl}}/data" }
+    },
+    {
+      "name": "Productos",
+      "request": { "method": "GET", "url": "{{baseUrl}}/data/Products?$top=20&$count=true" }
+    },
+    {
+      "name": "Rentabilidad Ecommerce SORM",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/data/ProfitabilityView?$filter=dataAreaId%20eq%20'SORM'%20and%20SalesChannel%20eq%20'ECOMMERCE'&$top=100"
+      }
+    },
+    {
+      "name": "Rentabilidad resumida",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/data/ProfitabilityView?$select=InvoiceDate,WarehouseName,ProductCategory,NetAmount,CostAmount,GrossMarginAmount,AllocatedExpenseAmount,OperatingProfitAmount&$orderby=InvoiceDate%20desc&$top=100"
+      }
+    }
+  ]
+}
